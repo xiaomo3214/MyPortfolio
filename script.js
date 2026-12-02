@@ -165,6 +165,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         portfolioList.replaceChildren();
 
+        // 依照 ID 由大到小排序
+        const sortedProjects = [...projectData].sort((a, b) => {
+            return Number(b.id) - Number(a.id);
+        });
+
         projectData.forEach(project => {
 
             const card = document.createElement("button");
