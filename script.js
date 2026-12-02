@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return Number(b.id) - Number(a.id);
         });
 
-        projectData.forEach(project => {
+        sortedProjects.forEach(project => {
 
             const card = document.createElement("button");
 
