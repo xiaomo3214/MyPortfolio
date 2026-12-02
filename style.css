@@ -86,12 +86,29 @@ img {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 1px;
+    text-decoration: none;
 }
 
-.logo span,
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.logo-text {
+    color: var(--color-text);
+}
+
+.logo-dot {
+    color: var(--color-accent);
+}
+
 .section-heading h2 span,
 .contact-content h2 span {
     color: var(--color-accent);
@@ -690,6 +707,11 @@ img {
 
     .nav-links a {
         padding: 12px 0;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
     }
 
     .hero {
