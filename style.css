@@ -433,7 +433,7 @@ img {
 }
 
 .card-description {
-    margin-top: 8px;
+    margin-top: 4px;
     color: var(--color-muted);
     font-size: 13px;
     line-height: 1.8;
