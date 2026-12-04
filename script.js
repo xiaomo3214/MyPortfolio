@@ -338,78 +338,114 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
     // 開啟 Modal
     // =========================
+        
+    function openModal(project, triggerElement) {
 
-    function openModal(project) {
-        // 設定 Modal 標題與內容
+        previousFocusedElement = triggerElement;
+
+        // 設定作品基本資訊
         modalTitle.textContent = project.title || "";
-        modalCategory.textContent = project.category || "";
-        modalDescription.textContent = project.description || "";
+        modalCategory.textContent = project.tag || "";
+        modalDescription.textContent = project.projectSubtitle || "";
 
-        // 清除前一次作品的展示內容
+        // 清空前一次作品的技術標籤
+        modalTechnologies.replaceChildren();
+
+        const technologies = Array.isArray(project.technologies)
+            ? project.technologies
+            : [];
+
+        technologies.forEach(technology => {
+
+            const tag = document.createElement("span");
+
+            tag.className = "tech-tag";
+            tag.textContent = technology;
+
+            modalTechnologies.appendChild(tag);
+
+        });
+
+
+        // 清空前一次作品的詳細內容
+        modalDetails.replaceChildren();
+
+        const details = Array.isArray(project.details)
+            ? project.details
+            : [];
+
+        details.forEach(detail => {
+
+            const item = document.createElement("div");
+            item.className = "detail-item";
+
+            const heading = document.createElement("h3");
+            heading.textContent = detail.heading || "";
+
+            const content = document.createElement("p");
+            content.textContent = detail.content || "";
+
+            item.append(heading, content);
+
+            modalDetails.appendChild(item);
+
+        });
+
+
+        // =========================
+        // 作品展示內容
+        // =========================
+
+        // 清除前一次影片
         modalYoutube.removeAttribute("src");
 
+        // 隱藏所有展示區域
         modalVideoContainer.hidden = true;
         modalImageContainer.hidden = true;
         modalLinkContainer.hidden = true;
 
-        // 判斷是否有 YouTube 影片
+        // 判斷 YouTube 影片網址
         const embedUrl = getYouTubeEmbedUrl(project.videoUrl);
 
         // 1. 優先顯示 YouTube 影片
         if (embedUrl) {
+
             modalYoutube.src = embedUrl;
             modalVideoContainer.hidden = false;
+
         }
-        // 2. 沒有影片時，判斷是否有網站連結
+
+        // 2. 沒有影片時，顯示網站連結
         else if (project.projectUrl) {
+
             modalProjectLink.href = project.projectUrl;
             modalLinkContainer.hidden = false;
+
         }
+
         // 3. 沒有影片及網站連結時，顯示作品圖片
         else if (project.image) {
+
             modalImage.src = project.image;
             modalImage.alt = project.imageAlt || project.title || "作品圖片";
+
             modalImageContainer.hidden = false;
+
         }
 
-        // 設定技術標籤
-        modalTechnologies.innerHTML = "";
 
-        if (project.technologies && project.technologies.length > 0) {
-            project.technologies.forEach(tech => {
-                const span = document.createElement("span");
-                span.className = "tech-tag";
-                span.textContent = tech;
-                modalTechnologies.appendChild(span);
-            });
-        }
+        // =========================
+        // 開啟 Modal
+        // =========================
 
-        // 設定專案詳細內容
-        modalDetails.innerHTML = "";
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
 
-        if (project.details && project.details.length > 0) {
-            project.details.forEach(detail => {
-                const section = document.createElement("div");
-                section.className = "modal-detail-section";
-
-                const title = document.createElement("h3");
-                title.textContent = detail.title;
-
-                const content = document.createElement("p");
-                content.textContent = detail.content;
-
-                section.appendChild(title);
-                section.appendChild(content);
-
-                modalDetails.appendChild(section);
-            });
-        }
-
-        // 顯示 Modal
-        modal.hidden = false;
         document.body.classList.add("modal-open");
-    }
 
+        modalClose.focus();
+
+    }
 
     // =========================
     // 關閉 Modal
@@ -426,12 +462,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.body.classList.remove("modal-open");
 
-        modalLinkContainer.hidden = true;
-
         // 清除 YouTube iframe 來源，停止影片播放
         modalYoutube.removeAttribute("src");
 
         modalVideoContainer.hidden = true;
+        modalImageContainer.hidden = true;
+        modalLinkContainer.hidden = true;
 
         // 關閉後恢復原本焦點
         if (previousFocusedElement) {
