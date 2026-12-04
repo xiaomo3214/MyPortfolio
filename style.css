@@ -659,6 +659,35 @@ img {
     display: none !important;
 }
 
+/* 網站作品連結 */
+.modal-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.modal-project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 28px;
+
+    border: 1px solid var(--color-muted);
+    color: var(--color-text);
+
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.modal-project-link:hover {
+    background: var(--color-text);
+    color: var(--color-background);
+}
 
 /* =========================
    RWD

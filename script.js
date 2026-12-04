@@ -15,6 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalImageContainer = document.getElementById("modal-image-container");
     const modalImage = document.getElementById("modal-image");
 
+    // 網站作品連結
+    const modalLinkContainer = document.getElementById("modal-link-container");
+    const modalProjectLink = document.getElementById("modal-project-link");
+
     const modalTechnologies = document.getElementById("modal-technologies");
     const modalDetails = document.getElementById("modal-details");
 
@@ -335,102 +339,75 @@ document.addEventListener("DOMContentLoaded", () => {
     // 開啟 Modal
     // =========================
 
-    function openModal(project, triggerElement) {
-
-        previousFocusedElement = triggerElement;
-
+    function openModal(project) {
+        // 設定 Modal 標題與內容
         modalTitle.textContent = project.title || "";
-        modalCategory.textContent = project.tag || "";
-        modalDescription.textContent = project.projectSubtitle || "";
+        modalCategory.textContent = project.category || "";
+        modalDescription.textContent = project.description || "";
 
-        // 清空前一次作品的技術標籤
-        modalTechnologies.replaceChildren();
-
-        // 產生技術標籤
-        const technologies = Array.isArray(project.technologies)
-            ? project.technologies
-            : [];
-
-        technologies.forEach(technology => {
-
-            const tag = document.createElement("span");
-
-            tag.className = "tech-tag";
-            tag.textContent = technology;
-
-            modalTechnologies.appendChild(tag);
-
-        });
-
-
-        // 清空前一次作品的詳細內容
-        modalDetails.replaceChildren();
-
-        const details = Array.isArray(project.details)
-            ? project.details
-            : [];
-
-        details.forEach(detail => {
-
-            const item = document.createElement("div");
-            item.className = "detail-item";
-
-            const heading = document.createElement("h3");
-            heading.textContent = detail.heading || "";
-
-            const content = document.createElement("p");
-            content.textContent = detail.content || "";
-
-            item.append(heading, content);
-
-            modalDetails.appendChild(item);
-
-        });
-
-
-        // =========================
-        // 判斷是否有 YouTube 影片
-        // =========================
-
-        // 先清除上一部影片
-
+        // 清除前一次作品的展示內容
         modalYoutube.removeAttribute("src");
 
         modalVideoContainer.hidden = true;
         modalImageContainer.hidden = true;
+        modalLinkContainer.hidden = true;
 
+        // 判斷是否有 YouTube 影片
         const embedUrl = getYouTubeEmbedUrl(project.videoUrl);
 
-        console.log("目前作品：", project.title);
-        console.log("YouTube 原始網址：", project.videoUrl);
-        console.log("YouTube 嵌入網址：", embedUrl);
-
+        // 1. 優先顯示 YouTube 影片
         if (embedUrl) {
-
             modalYoutube.src = embedUrl;
             modalVideoContainer.hidden = false;
-
-        } else {
-
-            if (project.image) {
-
-                modalImage.src = project.image;
-                modalImage.alt = project.imageAlt || project.title || "作品圖片";
-
-                modalImageContainer.hidden = false;
-
-            }
+        }
+        // 2. 沒有影片時，判斷是否有網站連結
+        else if (project.projectUrl) {
+            modalProjectLink.href = project.projectUrl;
+            modalLinkContainer.hidden = false;
+        }
+        // 3. 沒有影片及網站連結時，顯示作品圖片
+        else if (project.image) {
+            modalImage.src = project.image;
+            modalImage.alt = project.imageAlt || project.title || "作品圖片";
+            modalImageContainer.hidden = false;
         }
 
+        // 設定技術標籤
+        modalTechnologies.innerHTML = "";
+
+        if (project.technologies && project.technologies.length > 0) {
+            project.technologies.forEach(tech => {
+                const span = document.createElement("span");
+                span.className = "tech-tag";
+                span.textContent = tech;
+                modalTechnologies.appendChild(span);
+            });
+        }
+
+        // 設定專案詳細內容
+        modalDetails.innerHTML = "";
+
+        if (project.details && project.details.length > 0) {
+            project.details.forEach(detail => {
+                const section = document.createElement("div");
+                section.className = "modal-detail-section";
+
+                const title = document.createElement("h3");
+                title.textContent = detail.title;
+
+                const content = document.createElement("p");
+                content.textContent = detail.content;
+
+                section.appendChild(title);
+                section.appendChild(content);
+
+                modalDetails.appendChild(section);
+            });
+        }
 
         // 顯示 Modal
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-
+        modal.hidden = false;
         document.body.classList.add("modal-open");
-
-        modalClose.focus();
-
     }
 
 
@@ -448,6 +425,8 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.setAttribute("aria-hidden", "true");
 
         document.body.classList.remove("modal-open");
+
+        modalLinkContainer.hidden = true;
 
         // 清除 YouTube iframe 來源，停止影片播放
         modalYoutube.removeAttribute("src");
