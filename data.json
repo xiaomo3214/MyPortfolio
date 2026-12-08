@@ -50,8 +50,8 @@
       "technologies": [
         "Unity",
         "C#",
-        "AR",
-        "Multiplayer Interaction"
+        "VR",
+        "Maya"
       ],
       "details": [
         {
@@ -59,12 +59,12 @@
           "content": "研究所期間參與與台北電腦商會合作的專案，開發跨場域 AR 多人互動展演系統。"
         },
         {
-          "heading": "專案目標",
-          "content": "透過 AR 技術與多人互動機制，呈現跨場域的互動展演體驗。"
-        },
-        {
           "heading": "負責內容",
           "content": "請依實際參與內容補充 Unity 功能開發、互動邏輯、系統整合及測試等工作。"
+        },
+        {
+          "heading": "技術應用",
+          "content": "•Unity:遊戲前端功能、UI與互動流程開發。\n•C#:遊戲功能邏輯及流程控制。\n•DOTween:動畫效果及遊戲畫面動態呈現。"
         },
         {
           "heading": "開發重點與挑戰",
@@ -87,21 +87,21 @@
       "technologies": [
         "Unity",
         "C#",
-        "Eye Tracking",
-        "Rendering Optimization"
+        "VR",
+        "Maya"
       ],
       "details": [
         {
-          "heading": "研究背景",
+          "heading": "專案介紹",
           "content": "以 Unity 作為研究與開發平台，探討即時視線追蹤技術及其在渲染優化上的應用。"
         },
         {
-          "heading": "研究內容",
-          "content": "依論文實際研究內容補充視線追蹤資料處理、渲染策略與系統實作方式。"
+          "heading": "負責內容",
+          "content": "透過 Unity 與 C# 實作研究功能，並進行相關測試與結果分析。"
         },
         {
           "heading": "技術應用",
-          "content": "透過 Unity 與 C# 實作研究功能，並進行相關測試與結果分析。"
+          "content": "•Unity:遊戲前端功能、UI與互動流程開發。\n•C#:遊戲功能邏輯及流程控制。\n•DOTween:動畫效果及遊戲畫面動態呈現。"
         },
         {
           "heading": "開發重點與挑戰",
@@ -130,15 +130,15 @@
       "details": [
         {
           "heading": "專案介紹",
-          "content": "大學畢業專題作品，以 Unity 開發 3D 動作冒險遊戲《代號：流浪者》。"
-        },
-        {
-          "heading": "遊戲內容",
-          "content": "可在此補充遊戲背景、主要玩法、關卡設計與特色系統。"
+          "content": "研究所期間參與與台北電腦商會合作的專案，"
         },
         {
           "heading": "負責內容",
           "content": "•遊戲系統與功能開發：使用Unity與C#開發分級宣導遊戲，負責遊戲道具管理及互動系統實作，包含道具數量控制、狀態判定、拾取、閒置、掉落及觸發爆炸效果等功能。\n•遊戲物件動態管理：實作道具與選項的模型動態替換機制，依據遊戲操作即時更新物件呈現，提升遊戲互動性與操作流暢度。\n•遊戲畫面與資源整合：與美術團隊協作，確認UI介面及3D模型素材的完整性與規格，並整合相關資源至Unity專案。\n•音效與遊戲體驗優化：參與遊戲音效配置及效果討論，依據遊戲操作與互動情境調整音效搭配，提升整體遊戲沉浸感。\n•版本控制與團隊協作：使用GitHub進行專案版本控管，協助管理程式碼異動及版本整合，提升團隊協作與開發效率。"
+        },
+        {
+          "heading": "技術應用",
+          "content": "•Unity:遊戲前端功能、UI與互動流程開發。\n•C#:遊戲功能邏輯及流程控制。\n•DOTween:動畫效果及遊戲畫面動態呈現。"
         },
         {
           "heading": "開發重點與挑戰",
@@ -155,7 +155,7 @@
       "title": "花生＆阿醬－從心出發",
       "description": "以反霸凌與網路文明宣導為主題的互動式網頁，透過故事情節與遊戲化設計傳達正向觀念。主要負責網頁前端開發與互動功能實作。",
       "projectSubtitle": "Interactive Educational Website｜Frontend Developer",
-      "image": "images/BullyStoryPage.gif",
+      "image": "images/BullyStoryPage.PNG",
       "imageAlt": "花生＆阿醬－從心出發",
       "projectUrl": "https://xiaomo3214.github.io/FBstory/main.html",
       "technologies": [
@@ -167,15 +167,15 @@
       "details": [
         {
           "heading": "專案介紹",
-          "content": "大學期間製作的 2D 解謎遊戲，結合多媒體音效與遊戲互動機制。"
-        },
-        {
-          "heading": "遊戲特色",
-          "content": "可在此補充音效網格設計、解謎規則與遊戲互動方式。"
+          "content": "研究所期間參與與台北電腦商會合作的專案，"
         },
         {
           "heading": "負責內容",
           "content": "•網頁前端開發與互動功能實作： 使用HTML、CSS及JavaScript開發反霸凌宣導互動式網頁，實作視差滾動、點擊互動、圖片拖曳及滑動等功能，提升網站互動性與使用者參與體驗。\n•網頁視覺排版與動態效果： 運用HTML、CSS建置網頁結構與視覺版面，透過動態樣式及互動效果設計，強化網站視覺呈現與操作體驗。\n•響應式網頁設計： 實作RWD響應式網頁設計，調整不同裝置的網頁版面配置，確保網站於桌機、平板及手機等裝置上的瀏覽相容性。\n•跨領域資源整合： 與美術團隊合作，確認圖片及音效素材的完整性與適配性，並整合至網頁功能中，確保視覺素材與互動效果符合專案需求。\n•版本控制與團隊協作： 使用GitHub進行專案版本控管，協助程式碼整合、異動追蹤及問題修正，維持團隊開發效率。"
+        },
+        {
+          "heading": "技術應用",
+          "content": "•Unity:遊戲前端功能、UI與互動流程開發。\n•C#:遊戲功能邏輯及流程控制。\n•DOTween:動畫效果及遊戲畫面動態呈現。"
         },
         {
           "heading": "開發重點與挑戰",
@@ -207,12 +207,12 @@
           "content": "大學期間製作的 2D 解謎遊戲，結合多媒體音效與遊戲互動機制。"
         },
         {
-          "heading": "遊戲特色",
-          "content": "可在此補充音效網格設計、解謎規則與遊戲互動方式。"
-        },
-        {
           "heading": "負責內容",
           "content": "請依實際分工補充個人負責的程式功能、音效整合與遊戲設計項目。"
+        },
+        {
+          "heading": "技術應用",
+          "content": "•Unity:遊戲前端功能、UI與互動流程開發。\n•C#:遊戲功能邏輯及流程控制。\n•DOTween:動畫效果及遊戲畫面動態呈現。"
         },
         {
           "heading": "開發重點與挑戰",
@@ -236,6 +236,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -273,6 +274,7 @@
       "technologies": [
         "Unity",
         "C#",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -311,6 +313,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -349,6 +352,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -387,6 +391,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -425,6 +430,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -463,6 +469,8 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
+        "WebSocket Hub",
         "2D Game",
         "Game Client"
       ],
@@ -501,6 +509,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -539,6 +548,8 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
+        "WebSocket Hub",
         "2D Game",
         "Game Client"
       ],
@@ -577,6 +588,7 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
         "2D Game",
         "Game Client"
       ],
@@ -615,6 +627,8 @@
         "Unity",
         "C#",
         "DOTween",
+        "HTTP API",
+        "WebSocket Hub",
         "2D Game",
         "Game Client"
       ],
