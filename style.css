@@ -73,7 +73,7 @@ img {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(247, 246, 242, 0.94);
+    background: rgba(115, 147, 126, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
@@ -121,7 +121,7 @@ img {
 
 .nav-links a {
     font-size: 13px;
-    color: var(--color-muted);
+    color: var(--color-white);
     transition: color 0.2s ease;
 }
 
