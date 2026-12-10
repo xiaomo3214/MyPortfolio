@@ -734,7 +734,7 @@ img {
 
     .nav-links.open {
         display: flex;
-        background: rgba(115, 147, 126, 0.85);
+        background: rgba(115, 147, 126, 0.7);
     }
 
     .nav-links a {
